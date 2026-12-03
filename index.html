@@ -623,8 +623,6 @@
         <div id="card-findings-heading" class="text-xs font-bold uppercase tracking-wider text-sky-400">Key Findings</div>
         <ul id="card-findings-list" class="space-y-1.5 text-xs text-slate-200 list-disc pl-4"></ul>
       </div>
-
-      <div id="card-tools-row" class="text-xs text-slate-300 font-medium pt-0.5"></div>
     </div>
 
     <div class="px-4 sm:px-5 py-3 bg-slate-950/95 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
@@ -750,7 +748,7 @@
 
         <div class="flex justify-center pt-1">
           <button type="button" onclick="replayMission()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
-            ↺ Replay Star Map
+            ↺ Back to Home
           </button>
         </div>
       </div>
@@ -1914,6 +1912,40 @@
       scene.add(spaceshipGroup);
     }
 
+    function buildHUDControls() {
+      const pillsContainer = document.getElementById('quick-jump-pills');
+      const markersLayer = document.getElementById('planet-markers-layer');
+      if (pillsContainer) pillsContainer.innerHTML = '';
+      if (markersLayer) markersLayer.innerHTML = '';
+
+      PLANETS_DATA.forEach((p, idx) => {
+        if (pillsContainer) {
+          const pill = document.createElement('button');
+          pill.id = `quick-pill-${idx}`;
+          pill.textContent = `0${idx + 1}`;
+          pill.title = `Fly to Planet 0${idx + 1}: ${p.shortName}`;
+          pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-400 hover:text-white shrink-0';
+          pill.onclick = () => {
+            stopAutoPilot();
+            flyToPlanet(idx);
+          };
+          pillsContainer.appendChild(pill);
+        }
+
+        if (markersLayer) {
+          const marker = document.createElement('button');
+          marker.id = `planet-marker-${idx}`;
+          marker.className = 'planet-marker pill-solid px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-white flex items-center gap-1.5';
+          marker.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${p.themeSecondary}"></span><span>0${idx + 1} • ${p.shortName}</span>`;
+          marker.onclick = () => {
+            stopAutoPilot();
+            flyToPlanet(idx);
+          };
+          markersLayer.appendChild(marker);
+        }
+      });
+    }
+
     // =========================================================================
     // 7. DIRECT RECRUITER DIRECTORY, OPENING FLOW & PROJECT CARD
     // =========================================================================
@@ -1935,7 +1967,6 @@
               <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background: ${p.themePrimary}; color: ${p.themeSecondary};">
                 0${idx + 1} • ${p.shortName}
               </span>
-              <span class="text-[11px] text-slate-400 font-semibold">${p.tools.slice(0, 3).join(' • ')}</span>
             </div>
             <h4 class="text-base sm:text-lg font-bold text-white leading-snug">${p.title}</h4>
             <div onclick="openProjectDirectly(${idx})" class="w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-800 bg-slate-950 cursor-pointer">
@@ -2285,8 +2316,6 @@
         findingsList.appendChild(li);
       });
 
-      document.getElementById('card-tools-row').innerHTML = `<span class="text-sky-400 font-semibold">Tools:</span> ${p.tools.join(', ')}`;
-
       document.getElementById('btn-prev-planet').disabled = index === 0;
       const nextText = document.getElementById('btn-next-planet-text');
       if (index < PLANETS_DATA.length - 1) {
@@ -2419,41 +2448,30 @@
 
     function replayMission() {
       visitedPlanets.clear();
+      stopAutoPilot();
+      isFlying = false;
+      isOverviewMode = true;
+      missionActive = false;
+      currentPlanetIndex = 0;
+
+      if (spaceshipGroup) {
+        spaceshipGroup.position.copy(getShipOrbitSlot(0));
+      }
+
       document.getElementById('final-screen').classList.add('hidden');
       document.getElementById('final-screen').classList.remove('flex');
-      enterMapOverview();
-    }
+      document.getElementById('mission-hud').classList.add('hidden');
+      document.getElementById('planet-markers-layer').classList.add('hidden');
+      hideProjectCard();
 
-    function buildHUDControls() {
-      const markersLayer = document.getElementById('planet-markers-layer');
-      const pillsContainer = document.getElementById('quick-jump-pills');
-      markersLayer.innerHTML = '';
-      pillsContainer.innerHTML = '';
-
-      PLANETS_DATA.forEach((p, idx) => {
-        const marker = document.createElement('button');
-        marker.id = `planet-marker-${idx}`;
-        marker.className = 'planet-marker pill-solid px-3 py-1.5 rounded-full text-xs font-semibold text-white flex items-center gap-1.5';
-        marker.innerHTML = `
-          <span class="w-2 h-2 rounded-full" style="background-color: ${p.themeSecondary}"></span>
-          <span>0${idx + 1}. ${p.shortName}</span>
-        `;
-        marker.onclick = () => {
-          stopAutoPilot();
-          flyToPlanet(idx);
-        };
-        markersLayer.appendChild(marker);
-
-        const pill = document.createElement('button');
-        pill.id = `quick-pill-${idx}`;
-        pill.textContent = `0${idx + 1}`;
-        pill.title = p.title;
-        pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-300 hover:text-white shrink-0';
-        pill.onclick = () => {
-          stopAutoPilot();
-          openProjectDirectly(idx);
-        };
-        pillsContainer.appendChild(pill);
+      const landing = document.getElementById('landing-screen');
+      const step1 = document.getElementById('intro-step-1');
+      const step2 = document.getElementById('intro-step-2');
+      step2.classList.add('hidden');
+      step1.classList.remove('hidden');
+      landing.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        landing.style.opacity = '1';
       });
     }
 
