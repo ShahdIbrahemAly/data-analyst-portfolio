@@ -242,12 +242,20 @@
   <div id="planet-markers-layer" class="fixed inset-0 pointer-events-none z-10 hidden"></div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 1: TWO-STEP OPENING SEQUENCE + DIRECT RECRUITER FAST-TRACK     -->
+  <!-- SCREEN 1: 4-STEP OPENING SEQUENCE + DIRECT RECRUITER FAST-TRACK       -->
   <!-- ===================================================================== -->
   <section id="landing-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 overflow-y-auto custom-scroll transition-opacity duration-500">
-    <!-- STEP 1: IDENTITY, INTRODUCTION & FAST PROJECT ACCESS -->
+    
+    <!-- STEP 1: IDENTITY, PHOTO, NAME & START BUTTONS -->
     <div id="intro-step-1" class="panel-solid w-full max-w-xl rounded-3xl p-6 sm:p-10 my-auto text-center transition-all duration-400">
       <div class="flex flex-col items-center">
+        <div class="flex items-center justify-center gap-1.5 mb-5">
+          <span class="h-1.5 w-8 rounded-full bg-sky-400"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
+        </div>
+
         <div class="relative mb-4">
           <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-blue-500 to-indigo-500 shadow-2xl">
             <img
@@ -281,15 +289,15 @@
 
         <!-- Primary & Fast-Track Actions -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full mb-5">
-          <button onclick="goToIntroStep2()" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+          <button onclick="goToIntroStep(2)" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
             <span>Start 3D Journey →</span>
           </button>
           <button onclick="openAllProjectsModal('about')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-sky-400/40 text-sky-200 font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
-            <span>📋 Full Portfolio (About • Projects • Contact)</span>
+            <span>📋 Full Portfolio</span>
           </button>
         </div>
 
-        <!-- Quick Recruiter Sections Row (About / Projects / Contact) -->
+        <!-- Quick Recruiter Sections Row -->
         <div class="flex flex-wrap items-center justify-center gap-2 w-full mb-5">
           <button onclick="openAllProjectsModal('about')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/70 border border-slate-700 hover:border-sky-400/60 text-xs font-semibold text-sky-300 transition cursor-pointer">
             👤 About
@@ -308,7 +316,7 @@
           </button>
         </div>
 
-        <!-- Direct One-Click Project Jump Pills for Recruiters -->
+        <!-- Direct One-Click Project Jump Pills -->
         <div class="w-full pt-4 border-t border-slate-800/90">
           <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2.5">
             Direct Project Jump
@@ -331,39 +339,156 @@
       </div>
     </div>
 
-    <!-- STEP 2: ABOUT ME & MISSION READINESS -->
+    <!-- STEP 2: ABOUT ME (LIVE TYPEWRITER EFFECT + NEXT: EDUCATION) -->
     <div id="intro-step-2" class="panel-solid w-full max-w-2xl rounded-3xl p-6 sm:p-10 my-auto hidden transition-all duration-400">
       <div class="flex items-center justify-between mb-5">
-        <button onclick="goToIntroStep1()" class="min-h-[40px] px-2 text-xs sm:text-sm font-semibold text-slate-400 hover:text-sky-300 transition cursor-pointer">
-          ← Back
+        <button onclick="goToIntroStep(1)" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 hover:text-sky-300 transition cursor-pointer">
+          ← Previous
         </button>
-        <span class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Step 02 • Briefing</span>
+        <div class="flex items-center gap-1.5">
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-8 rounded-full bg-sky-400"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
+        </div>
+        <span class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Step 02 • About Me</span>
       </div>
 
       <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">About Me</h2>
       <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sky-400 font-bold mb-2.5">SHAHD IBRAHIM • DATA ANALYST</p>
       <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">Finding the Root of the Problem &amp; Showing You the Solution</h3>
-      <p id="display-about" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
-        Hi, I'm <strong class="font-semibold text-white">Shahd Ibrahim</strong>, a Data Analyst dedicated to helping you pinpoint exactly where the problem lies and showing you the clearest path to solve it. Through data exploration and strategic insights, I turn complex challenges into confident, growth-driving decisions.
-      </p>
-
-      <div class="flex flex-wrap gap-2 mb-7">
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-sky-300 text-xs font-semibold">Power BI</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-teal-300 text-xs font-semibold">Python</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-indigo-300 text-xs font-semibold">SQL</span>
-        <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300 text-xs font-semibold">Data Storytelling</span>
+      
+      <div class="rounded-2xl bg-slate-900/80 border border-sky-400/25 p-4 sm:p-5 min-h-[120px] mb-7">
+        <p id="display-about" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+          Hi, I'm Shahd Ibrahim, a Data Analyst dedicated to helping you pinpoint exactly where the problem lies and showing you the clearest path to solve it. Through data exploration and strategic insights, I turn complex challenges into confident, growth-driving decisions.
+        </p>
       </div>
 
-      <div class="rounded-2xl bg-slate-900/95 border border-sky-400/35 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-center sm:text-left">
-          <div class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold mb-1">Star Map Ready • 4 Worlds</div>
-          <h3 class="text-lg sm:text-2xl font-bold text-white">Are you ready for the journey?</h3>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800/90">
+        <button onclick="goToIntroStep(1)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ← Previous
+        </button>
+        <button onclick="goToIntroStep(3)" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm tracking-wider uppercase cursor-pointer">
+          Next: Education →
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: EDUCATION & LANGUAGES -->
+    <div id="intro-step-3" class="panel-solid w-full max-w-2xl rounded-3xl p-6 sm:p-10 my-auto hidden transition-all duration-400">
+      <div class="flex items-center justify-between mb-5">
+        <button onclick="goToIntroStep(2)" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 hover:text-sky-300 transition cursor-pointer">
+          ← Previous
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-8 rounded-full bg-teal-400"></span>
+          <span class="h-1.5 w-3 rounded-full bg-slate-700"></span>
         </div>
-        <button onclick="startMission()" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm sm:text-base tracking-wider uppercase shrink-0 cursor-pointer">
+        <span class="text-[11px] uppercase tracking-widest text-teal-400 font-bold">Step 03 • Education</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-bold uppercase tracking-wider mb-3">
+        🎓 Academic Background
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug mb-1.5">
+        B.Sc. in Electronics and Communications Engineering
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-400 mb-6">
+        Faculty of Engineering • Electronics &amp; Communications Department
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 p-4">
+          <div class="text-sm sm:text-base font-bold text-sky-300 mb-1">Engineering &amp; Analytical Core</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Root-Cause Analysis • Systems Thinking • Probability &amp; Statistics • Signal &amp; Data Analysis
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-900/95 border border-teal-400/30 p-4">
+          <div class="text-sm sm:text-base font-bold text-teal-300 mb-2">Languages</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-teal-950/80 border border-teal-400/40 text-teal-100 text-xs sm:text-sm font-semibold">
+              Arabic (Native)
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-950/80 border border-sky-400/40 text-sky-100 text-xs sm:text-sm font-semibold">
+              English (Good)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800/90">
+        <button onclick="goToIntroStep(2)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ← Previous
+        </button>
+        <button onclick="goToIntroStep(4)" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm tracking-wider uppercase cursor-pointer">
+          Next: Skills →
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: SKILLS & TOOLS + START MISSION -->
+    <div id="intro-step-4" class="panel-solid w-full max-w-2xl rounded-3xl p-6 sm:p-10 my-auto hidden transition-all duration-400">
+      <div class="flex items-center justify-between mb-5">
+        <button onclick="goToIntroStep(3)" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 hover:text-sky-300 transition cursor-pointer">
+          ← Previous
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-3 rounded-full bg-sky-500/40"></span>
+          <span class="h-1.5 w-8 rounded-full bg-indigo-400"></span>
+        </div>
+        <span class="text-[11px] uppercase tracking-widest text-indigo-400 font-bold">Step 04 • Skills &amp; Tools</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1.5">Skills &amp; Tools</h2>
+      <p class="text-xs sm:text-sm text-slate-400 mb-5">Technical stack powering my data exploration, modeling &amp; dashboards</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+        <!-- Programming & Databases -->
+        <div class="rounded-2xl bg-slate-900/95 border border-indigo-400/30 p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-indigo-300">Programming &amp; Databases</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Pandas</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">NumPy</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Matplotlib</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Seaborn</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Plotly</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">Statsmodels</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-400/35 text-slate-100 text-xs font-medium">SQL</span>
+          </div>
+        </div>
+
+        <!-- BI & Visualization -->
+        <div class="rounded-2xl bg-slate-900/95 border border-sky-400/30 p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-sky-300">BI &amp; Visualization</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">Power BI</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">DAX</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">Power Query</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">Excel</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">PivotTables</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/35 text-slate-100 text-xs font-medium">Dashboard Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800/90">
+        <button onclick="goToIntroStep(3)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ← Previous
+        </button>
+        <button onclick="startMission()" class="btn-mission w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-bold text-sm sm:text-base tracking-wider uppercase cursor-pointer">
           Start Mission 🚀
         </button>
       </div>
     </div>
+
   </section>
 
   <!-- ===================================================================== -->
@@ -427,7 +552,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Programming & Databases Card -->
           <div class="rounded-2xl bg-slate-900/95 border border-slate-700/90 p-5 space-y-3.5">
             <h5 class="text-base font-bold text-white">Programming &amp; Databases</h5>
             <div class="flex flex-wrap gap-2.5">
@@ -442,7 +566,6 @@
             </div>
           </div>
 
-          <!-- BI & Visualization Card -->
           <div class="rounded-2xl bg-slate-900/95 border border-slate-700/90 p-5 space-y-3.5">
             <h5 class="text-base font-bold text-white">BI &amp; Visualization</h5>
             <div class="flex flex-wrap gap-2.5">
@@ -491,7 +614,7 @@
         <div id="projects-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- SECTION 3: DIRECT CONTACT DETAILS -->
+      <!-- SECTION 5: DIRECT CONTACT DETAILS -->
       <div id="modal-contact-section" class="rounded-2xl bg-slate-900/95 border border-emerald-400/30 p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -745,12 +868,13 @@
             <span id="contact-location-display" class="text-xs sm:text-sm font-semibold text-white truncate">+201095573844</span>
           </div>
         </div>
+      </div>
 
-        <div class="flex justify-center pt-1">
-          <button type="button" onclick="replayMission()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
-            ↺ Back to Home
-          </button>
-        </div>
+      <!-- Always-accessible Back to Home button at the end of the journey -->
+      <div class="flex justify-center pt-5">
+        <button type="button" onclick="replayMission()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ↺ Back to Home
+        </button>
       </div>
     </div>
   </section>
@@ -1947,8 +2071,49 @@
     }
 
     // =========================================================================
-    // 7. DIRECT RECRUITER DIRECTORY, OPENING FLOW & PROJECT CARD
+    // 7. 4-STEP INTRO WIZARD, LIVE TYPEWRITER & DIRECT RECRUITER DIRECTORY
     // =========================================================================
+    let step2TypingTimer = null;
+
+    function triggerStep2Typewriter() {
+      const el = document.getElementById('display-about');
+      if (!el) return;
+      clearInterval(step2TypingTimer);
+
+      const fullText = currentProfile.about || DEFAULT_PROFILE.about;
+      el.innerHTML = '<span class="typing-caret"></span>';
+      let index = 0;
+
+      step2TypingTimer = setInterval(() => {
+        index += 2;
+        if (index >= fullText.length) {
+          el.textContent = fullText;
+          clearInterval(step2TypingTimer);
+        } else {
+          el.innerHTML = `${fullText.slice(0, index)}<span class="typing-caret"></span>`;
+        }
+      }, 18);
+    }
+
+    function goToIntroStep(stepNumber) {
+      clearInterval(step2TypingTimer);
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById(`intro-step-${i}`);
+        if (stepEl) {
+          if (i === stepNumber) {
+            stepEl.classList.remove('hidden');
+          } else {
+            stepEl.classList.add('hidden');
+          }
+        }
+      }
+
+      if (stepNumber === 2) {
+        triggerStep2Typewriter();
+      }
+      playTone(420 + stepNumber * 55, 0.2, 'sine', 0.05);
+    }
+
     function buildProjectsDirectory() {
       const grid = document.getElementById('projects-directory-grid');
       if (!grid) return;
@@ -2083,22 +2248,8 @@
       flyToPlanet(idx);
     }
 
-    function goToIntroStep2() {
-      const step1 = document.getElementById('intro-step-1');
-      const step2 = document.getElementById('intro-step-2');
-      step1.classList.add('hidden');
-      step2.classList.remove('hidden');
-      playTone(493.88, 0.22, 'sine', 0.05);
-    }
-
-    function goToIntroStep1() {
-      const step1 = document.getElementById('intro-step-1');
-      const step2 = document.getElementById('intro-step-2');
-      step2.classList.add('hidden');
-      step1.classList.remove('hidden');
-    }
-
     function startMission() {
+      clearInterval(step2TypingTimer);
       missionActive = true;
       isOverviewMode = true;
       userOrbitTheta = 0;
@@ -2465,10 +2616,7 @@
       hideProjectCard();
 
       const landing = document.getElementById('landing-screen');
-      const step1 = document.getElementById('intro-step-1');
-      const step2 = document.getElementById('intro-step-2');
-      step2.classList.add('hidden');
-      step1.classList.remove('hidden');
+      goToIntroStep(1);
       landing.classList.remove('hidden');
       requestAnimationFrame(() => {
         landing.style.opacity = '1';
