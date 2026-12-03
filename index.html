@@ -46,6 +46,7 @@
       width: 100%;
       height: 100%;
       cursor: grab;
+      touch-action: none;
     }
 
     #canvas-container:active {
@@ -80,22 +81,44 @@
       box-shadow: 0 12px 34px rgba(56, 189, 248, 0.65);
     }
 
-    /* Compact Right-Docked Portfolio Card */
+    /* Responsive Project Card: Bottom Sheet on Mobile, Right-Docked on Desktop */
     #project-card {
-      width: min(440px, 92vw);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      width: min(450px, 94vw);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
-    #project-card.card-hidden {
-      transform: translateX(112%);
-      opacity: 0;
-      pointer-events: none;
+    @media (max-width: 767px) {
+      #project-card {
+        left: 0.75rem;
+        right: 0.75rem;
+        top: auto;
+        bottom: 0.75rem;
+        width: auto;
+        max-height: 78vh;
+      }
+      #project-card.card-hidden {
+        transform: translateY(112%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #project-card.card-visible {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
     }
 
-    #project-card.card-visible {
-      transform: translateX(0);
-      opacity: 1;
-      pointer-events: auto;
+    @media (min-width: 768px) {
+      #project-card.card-hidden {
+        transform: translateX(112%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #project-card.card-visible {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
     }
 
     /* Clean Floating Planet Label Below Each Planet */
@@ -123,6 +146,14 @@
     .custom-scroll::-webkit-scrollbar-thumb {
       background: rgba(56, 189, 248, 0.4);
       border-radius: 9999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     #toast-box {
@@ -196,14 +227,14 @@
   <div id="planet-markers-layer" class="fixed inset-0 pointer-events-none z-10 hidden"></div>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 1: TWO-STEP OPENING SEQUENCE (INTRO -> ABOUT & MISSION READY)  -->
+  <!-- SCREEN 1: TWO-STEP OPENING SEQUENCE + DIRECT RECRUITER FAST-TRACK     -->
   <!-- ===================================================================== -->
   <section id="landing-screen" class="fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 overflow-y-auto custom-scroll transition-opacity duration-500">
-    <!-- STEP 1: IDENTITY & INTRODUCTION -->
-    <div id="intro-step-1" class="panel-solid w-full max-w-xl rounded-3xl p-7 sm:p-10 my-auto text-center transition-all duration-400">
+    <!-- STEP 1: IDENTITY, INTRODUCTION & FAST PROJECT ACCESS -->
+    <div id="intro-step-1" class="panel-solid w-full max-w-xl rounded-3xl p-6 sm:p-10 my-auto text-center transition-all duration-400">
       <div class="flex flex-col items-center">
         <div class="relative mb-4">
-          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-blue-500 to-indigo-500 shadow-2xl">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-blue-500 to-indigo-500 shadow-2xl">
             <img
               id="profile-avatar"
               src="my-photo.png"
@@ -229,28 +260,74 @@
           Shahd Ibrahim
         </h1>
 
-        <p id="display-tagline" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto mb-7">
-          Transforming raw datasets into interactive visual stories &amp; executive intelligence.
+        <p id="display-tagline" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto mb-6">
+          Finding the Root of the Problem &amp; Showing You the Solution
         </p>
 
-        <button onclick="goToIntroStep2()" class="btn-mission w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-bold text-sm sm:text-base tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
-          <span>Continue to About →</span>
-        </button>
+        <!-- Primary & Fast-Track Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full mb-5">
+          <button onclick="goToIntroStep2()" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+            <span>Start 3D Journey →</span>
+          </button>
+          <button onclick="openAllProjectsModal('projects')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-sky-400/40 text-sky-200 font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>📋 Full Portfolio (About • Projects • Contact)</span>
+          </button>
+        </div>
+
+        <!-- Quick Recruiter Sections Row (About / Projects / Contact) -->
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full mb-5">
+          <button onclick="openAllProjectsModal('about')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/70 border border-slate-700 hover:border-sky-400/60 text-xs font-semibold text-sky-300 transition cursor-pointer">
+            👤 About
+          </button>
+          <button onclick="openAllProjectsModal('skills')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-indigo-950/70 border border-slate-700 hover:border-indigo-400/60 text-xs font-semibold text-indigo-300 transition cursor-pointer">
+            🛠️ Skills
+          </button>
+          <button onclick="openAllProjectsModal('education')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-teal-950/70 border border-slate-700 hover:border-teal-400/60 text-xs font-semibold text-teal-300 transition cursor-pointer">
+            🎓 Education
+          </button>
+          <button onclick="openAllProjectsModal('projects')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-sky-950/70 border border-slate-700 hover:border-sky-400/60 text-xs font-semibold text-sky-300 transition cursor-pointer">
+            📂 Projects (4)
+          </button>
+          <button onclick="openAllProjectsModal('contact')" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-emerald-950/70 border border-slate-700 hover:border-emerald-400/60 text-xs font-semibold text-emerald-300 transition cursor-pointer">
+            ✉️ Contact
+          </button>
+        </div>
+
+        <!-- Direct One-Click Project Jump Pills for Recruiters -->
+        <div class="w-full pt-4 border-t border-slate-800/90">
+          <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-2.5">
+            Direct Project Jump
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="launchDirectToProject(0)" class="min-h-[40px] px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-teal-950/70 border border-slate-700 hover:border-teal-400/60 text-xs font-semibold text-slate-200 transition truncate cursor-pointer">
+              01. HealthInsight
+            </button>
+            <button onclick="launchDirectToProject(1)" class="min-h-[40px] px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-amber-950/70 border border-slate-700 hover:border-amber-400/60 text-xs font-semibold text-slate-200 transition truncate cursor-pointer">
+              02. Wild Atlas
+            </button>
+            <button onclick="launchDirectToProject(2)" class="min-h-[40px] px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-400/60 text-xs font-semibold text-slate-200 transition truncate cursor-pointer">
+              03. StreamPulse
+            </button>
+            <button onclick="launchDirectToProject(3)" class="min-h-[40px] px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-sky-950/70 border border-slate-700 hover:border-sky-400/60 text-xs font-semibold text-slate-200 transition truncate cursor-pointer">
+              04. Gemlytics
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- STEP 2: ABOUT ME & MISSION READINESS -->
-    <div id="intro-step-2" class="panel-solid w-full max-w-2xl rounded-3xl p-7 sm:p-10 my-auto hidden transition-all duration-400">
+    <div id="intro-step-2" class="panel-solid w-full max-w-2xl rounded-3xl p-6 sm:p-10 my-auto hidden transition-all duration-400">
       <div class="flex items-center justify-between mb-5">
-        <button onclick="goToIntroStep1()" class="text-xs sm:text-sm font-semibold text-slate-400 hover:text-sky-300 transition cursor-pointer">
+        <button onclick="goToIntroStep1()" class="min-h-[40px] px-2 text-xs sm:text-sm font-semibold text-slate-400 hover:text-sky-300 transition cursor-pointer">
           ← Back
         </button>
         <span class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Step 02 • Briefing</span>
       </div>
 
-      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">About Me</h2>
-      <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sky-400 font-bold mb-3">SHAHD IBRAHIM • DATA ANALYST</p>
-      <h3 class="text-2xl sm:text-4xl font-bold text-white leading-tight mb-4">Finding the Root of the Problem &amp; Showing You the Solution</h3>
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">About Me</h2>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sky-400 font-bold mb-2.5">SHAHD IBRAHIM • DATA ANALYST</p>
+      <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4">Finding the Root of the Problem &amp; Showing You the Solution</h3>
       <p id="display-about" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
         Hi, I'm <strong class="font-semibold text-white">Shahd Ibrahim</strong>, a Data Analyst dedicated to helping you pinpoint exactly where the problem lies and showing you the clearest path to solve it. Through data exploration and strategic insights, I turn complex challenges into confident, growth-driving decisions.
       </p>
@@ -265,7 +342,7 @@
       <div class="rounded-2xl bg-slate-900/95 border border-sky-400/35 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left">
           <div class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold mb-1">Star Map Ready • 4 Worlds</div>
-          <h3 class="text-xl sm:text-2xl font-bold text-white">Are you ready for the journey?</h3>
+          <h3 class="text-lg sm:text-2xl font-bold text-white">Are you ready for the journey?</h3>
         </div>
         <button onclick="startMission()" class="btn-mission w-full sm:w-auto px-7 py-3.5 rounded-2xl text-white font-display font-bold text-sm sm:text-base tracking-wider uppercase shrink-0 cursor-pointer">
           Start Mission 🚀
@@ -275,120 +352,294 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SCREEN 2: IN-FLIGHT HUD & CONCISE RIGHT-DOCKED PROJECT CARD           -->
+  <!-- QUICK FULL PORTFOLIO DIRECTORY (ABOUT + SKILLS + EDU + PROJECTS)      -->
   <!-- ===================================================================== -->
-  <div id="mission-hud" class="fixed inset-0 z-20 pointer-events-none hidden">
-    <!-- Full-Width Edge-to-Edge Top Navigation Bar -->
-    <div class="fixed top-0 left-0 right-0 z-30 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#060a16]/95 backdrop-blur-md border-b border-sky-400/25 shadow-xl pointer-events-auto">
-      <div class="flex items-center gap-2 sm:gap-3">
-        <span id="hud-sector-counter" class="text-xs font-display font-bold text-sky-400 uppercase tracking-wider shrink-0">
-          Star Map • 4 Worlds
-        </span>
-        <div id="quick-jump-pills" class="flex items-center gap-1.5"></div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="btn-map-overview" onclick="toggleMapOverview()" class="px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-xs font-semibold text-sky-200 transition shrink-0 cursor-pointer">
-          🗺️ Top-Down Map
-        </button>
-        <button id="btn-autopilot" onclick="toggleAutoPilot()" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 transition shrink-0 cursor-pointer">
-          Auto-Tour: OFF
-        </button>
-        <button id="btn-finish-now" onclick="jumpToFinalDestination()" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-md transition shrink-0 cursor-pointer">
-          Finish Journey 🚀
-        </button>
-      </div>
-    </div>
-
-    <!-- Bottom-Left Subtle Flight Status -->
-    <div class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 hidden md:flex items-center gap-3 px-4 py-2.5 rounded-2xl pill-solid pointer-events-auto">
-      <span id="flight-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-      <div>
-        <div id="hud-flight-status" class="text-xs font-semibold text-white">Top-Down Star Map • All 4 Worlds Visible</div>
-        <div class="text-[11px] text-slate-400">Click any planet on the map to fly &amp; inspect</div>
-      </div>
-    </div>
-
-    <!-- CONCISE RIGHT-DOCKED PROJECT CARD (SHORT PITCH + DASHBOARD PREVIEW) -->
-    <aside id="project-card" class="card-hidden fixed top-16 sm:top-14 bottom-3 sm:bottom-5 right-3 sm:right-5 z-30 panel-solid rounded-3xl flex flex-col overflow-hidden">
-      <!-- Card Header -->
-      <div id="card-header" class="p-4 sm:p-5 border-b border-slate-800 shrink-0">
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span id="card-sector-tag" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
-            Planet 01 • Healthcare
-          </span>
-          <button onclick="enterMapOverview()" title="Back to Top-Down Map" class="w-7 h-7 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold flex items-center justify-center cursor-pointer">
+  <div id="all-projects-modal" onclick="closeAllProjectsModal(event)" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-3 sm:p-6 bg-slate-950/92 backdrop-blur-md overflow-y-auto custom-scroll">
+    <div onclick="event.stopPropagation()" class="panel-solid w-full max-w-5xl rounded-3xl p-5 sm:p-7 my-auto space-y-6">
+      <!-- Sticky Top Header with Quick Section Jump Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Executive Portfolio Overview</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Shahd Ibrahim • Data Analyst</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button onclick="scrollToModalSection('modal-about-section')" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 cursor-pointer">
+            About
+          </button>
+          <button onclick="scrollToModalSection('modal-skills-section')" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-indigo-300 cursor-pointer">
+            Skills
+          </button>
+          <button onclick="scrollToModalSection('modal-education-section')" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-teal-300 cursor-pointer">
+            Education
+          </button>
+          <button onclick="scrollToModalSection('modal-projects-section')" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 cursor-pointer">
+            Projects (4)
+          </button>
+          <button onclick="scrollToModalSection('modal-contact-section')" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 cursor-pointer">
+            Contact
+          </button>
+          <button onclick="closeAllProjectsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold cursor-pointer">
             ✕
           </button>
         </div>
-        <h2 id="card-title" class="text-xl sm:text-2xl font-bold text-white leading-snug">
-          HealthInsight Analytics
-        </h2>
       </div>
 
-      <!-- Scrollable Concise Body: Dashboard Preview + 2-Sentence Summary -->
-      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4 flex-1 flex flex-col justify-between">
-        <!-- Dashboard Visual Preview Box -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Dashboard Preview</span>
+      <!-- SECTION 1: ABOUT ME -->
+      <div id="modal-about-section" class="rounded-2xl bg-slate-900/95 border border-sky-400/30 p-4 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
+        <img
+          id="modal-profile-avatar"
+          src="my-photo.png"
+          onerror="this.src='https://placehold.co/320x320/0f172a/38bdf8?text=SHAHD+IBRAHIM'"
+          alt="Shahd Ibrahim"
+          class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-sky-400 shrink-0 bg-slate-950"
+        />
+        <div class="text-center sm:text-left space-y-2.5 flex-1">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+            About Me
+          </div>
+          <h4 class="text-lg sm:text-xl font-bold text-white">Finding the Root of the Problem &amp; Showing You the Solution</h4>
+          <p id="modal-about-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Hi, I'm <strong class="font-semibold text-white">Shahd Ibrahim</strong>, a Data Analyst dedicated to helping you pinpoint exactly where the problem lies and showing you the clearest path to solve it. Through data exploration and strategic insights, I turn complex challenges into confident, growth-driving decisions.
+          </p>
+        </div>
+      </div>
+
+      <!-- SECTION 2: TOOLS & METHODS (SKILLS) -->
+      <div id="modal-skills-section" class="space-y-3.5">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-indigo-400 font-bold">Technical Stack</span>
+          <h4 class="text-lg sm:text-xl font-bold text-white">Tools and methods I use</h4>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Programming & Databases Card -->
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-700/90 p-5 space-y-3.5">
+            <h5 class="text-base font-bold text-white">Programming &amp; Databases</h5>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Python</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Pandas</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">NumPy</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Matplotlib</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Seaborn</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Plotly</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">Statsmodels</span>
+              <span class="px-4 py-2 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-slate-100 text-xs sm:text-sm font-medium">SQL</span>
+            </div>
           </div>
 
-          <!-- Interactive Dashboard Visual Frame -->
-          <div onclick="openDashboardLightbox()" class="group relative rounded-2xl overflow-hidden border border-slate-700/90 hover:border-sky-400/70 transition cursor-pointer shadow-xl bg-slate-950">
-            <div id="dashboard-preview-container" class="w-full aspect-[16/9] overflow-hidden"></div>
-            <!-- Hover Zoom Overlay -->
-            <div class="absolute inset-0 bg-slate-950/55 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-              <span class="px-3.5 py-1.5 rounded-full bg-sky-500 text-slate-950 text-xs font-bold shadow-lg flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                </svg>
-                Inspect Full Dashboard
-              </span>
+          <!-- BI & Visualization Card -->
+          <div class="rounded-2xl bg-slate-900/95 border border-slate-700/90 p-5 space-y-3.5">
+            <h5 class="text-base font-bold text-white">BI &amp; Visualization</h5>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Power BI</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">DAX</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Power Query</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Tableau</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Excel</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">PivotTables</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Looker Studio</span>
+              <span class="px-4 py-2 rounded-full bg-sky-950/80 border border-sky-400/30 text-slate-100 text-xs sm:text-sm font-medium">Dashboard Design</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Short, Punchy Project Description -->
-        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5">
-          <div class="text-[11px] uppercase tracking-wider text-sky-400 font-semibold">Project Overview</div>
-          <p id="card-summary" class="text-sm text-slate-100 leading-relaxed">
-            An interactive Power BI executive report analyzing 100K clinical appointments, tracking completion vs. cancellation bottlenecks and $80.14M in billed revenue across public and private clinics.
-          </p>
-          <div id="card-highlight" class="pt-2 border-t border-slate-800 text-xs text-slate-300 font-medium">
-            Key Impact: Identified specialty alignment gaps and peak visit drivers to streamline scheduling.
+      <!-- SECTION 3: EDUCATION & ACADEMIC BACKGROUND -->
+      <div id="modal-education-section" class="rounded-2xl bg-slate-900/95 border border-teal-400/30 p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-teal-400 font-bold">Education</span>
+          <h4 class="text-lg sm:text-xl font-bold text-white">Academic background</h4>
+          <p class="text-base sm:text-lg font-bold text-sky-200 mt-1">B.Sc. in Electronics and Communications Engineering</p>
+          <p class="text-xs sm:text-sm text-slate-400">Faculty of Engineering • Electronics &amp; Communications Department</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
+            <div class="text-base font-bold text-white mb-1">Engineering Mindset</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Structured Root-Cause Analysis • Systems Thinking • Analytical Problem Solving</p>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
+            <div class="text-base font-bold text-white mb-1">Quantitative Foundation</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Probability &amp; Statistics • Applied Mathematics • Signal &amp; Data Analysis</p>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
+            <div class="text-base font-bold text-white mb-1">Languages</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Arabic (Native) • English (Good)</p>
           </div>
         </div>
       </div>
 
-      <!-- Card Footer Navigation -->
-      <div class="p-3.5 sm:p-4 border-t border-slate-800 bg-slate-950 flex items-center justify-between gap-2.5 shrink-0">
-        <button id="btn-prev-planet" onclick="flyToPrevPlanet()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
-          ← Prev
+      <!-- SECTION 4: ALL 4 PROJECTS -->
+      <div id="modal-projects-section" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-base sm:text-lg font-bold text-white">Featured Data Analytics Projects</h4>
+          <span class="text-xs text-slate-400">Click any project to inspect full findings</span>
+        </div>
+        <div id="projects-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- SECTION 3: DIRECT CONTACT DETAILS -->
+      <div id="modal-contact-section" class="rounded-2xl bg-slate-900/95 border border-emerald-400/30 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">Get In Touch</span>
+            <h4 class="text-lg sm:text-xl font-bold text-white">Contact &amp; Profiles</h4>
+          </div>
+          <button onclick="closeAllProjectsModal(); jumpToFinalDestination();" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition cursor-pointer self-start sm:self-auto">
+            Interactive Celebration Page 🎉
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-sky-400 font-bold">Email</span>
+              <button onclick="copyContact('modal-contact-email')" class="px-2.5 py-1 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-sky-200 text-xs font-bold transition cursor-pointer">Copy</button>
+            </div>
+            <span id="modal-contact-email" class="text-xs sm:text-sm font-semibold text-white truncate">shahd.ibrahem101@gmail.com</span>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-bold">LinkedIn</span>
+              <button onclick="copyContact('modal-contact-linkedin')" class="px-2.5 py-1 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/40 text-indigo-200 text-xs font-bold transition cursor-pointer">Copy</button>
+            </div>
+            <span id="modal-contact-linkedin" class="text-xs sm:text-sm font-semibold text-white truncate">linkedin.com/in/shahd-ibrahem</span>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-teal-400 font-bold">GitHub</span>
+              <button onclick="copyContact('modal-contact-github')" class="px-2.5 py-1 rounded-lg bg-teal-500/25 hover:bg-teal-500/40 text-teal-200 text-xs font-bold transition cursor-pointer">Copy</button>
+            </div>
+            <span id="modal-contact-github" class="text-xs sm:text-sm font-semibold text-white truncate">github.com/ShahdIbrahemAly</span>
+          </div>
+
+          <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Phone</span>
+              <button onclick="copyContact('contact-location-display')" class="px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 text-xs font-bold transition cursor-pointer">Copy</button>
+            </div>
+            <span id="modal-contact-phone" class="text-xs sm:text-sm font-semibold text-white truncate">+201095573844</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: ACTIVE FLIGHT HUD & FLOATING PROJECT CARD                   -->
+  <!-- ===================================================================== -->
+  <div id="mission-hud" class="fixed inset-x-0 top-0 z-20 hidden pointer-events-none p-2.5 sm:p-5">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
+      <!-- Top Telemetry Pill -->
+      <div class="pill-solid pointer-events-auto px-3.5 py-2 rounded-2xl flex items-center justify-between sm:justify-start gap-2.5">
+        <div class="flex items-center gap-2">
+          <span id="flight-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="hud-sector-counter" class="text-xs font-display font-bold uppercase tracking-wider text-sky-300 whitespace-nowrap">Star Map • 0/4 Explored</span>
+        </div>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span id="hud-flight-status" class="text-xs text-slate-300 truncate max-w-[165px] sm:max-w-xs">Top-Down Star Map • All 4 Worlds Visible</span>
+      </div>
+
+      <!-- Navigation & Quick-Access Controls -->
+      <div class="pill-solid pointer-events-auto px-2.5 py-1.5 rounded-2xl flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button id="btn-map-overview" onclick="toggleMapOverview()" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-sky-500 text-slate-950 border border-sky-300 text-xs font-bold transition cursor-pointer shrink-0">
+          🗺️ Star Map
         </button>
 
-        <button id="btn-next-planet" onclick="flyToNextPlanet()" class="btn-mission flex-1 px-4 py-2.5 rounded-xl text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-          <span id="btn-next-planet-text">Next Planet →</span>
+        <button onclick="openAllProjectsModal('about')" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-semibold transition cursor-pointer shrink-0">
+          👤 About
+        </button>
+
+        <button onclick="openAllProjectsModal('skills')" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-indigo-300 text-xs font-semibold transition cursor-pointer shrink-0">
+          🛠️ Skills
+        </button>
+
+        <button onclick="openAllProjectsModal('education')" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-teal-300 text-xs font-semibold transition cursor-pointer shrink-0">
+          🎓 Edu
+        </button>
+
+        <button onclick="openAllProjectsModal('projects')" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-semibold transition cursor-pointer shrink-0">
+          📂 Projects
+        </button>
+
+        <button onclick="openAllProjectsModal('contact')" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-emerald-300 text-xs font-semibold transition cursor-pointer shrink-0">
+          ✉️ Contact
+        </button>
+
+        <div id="quick-jump-pills" class="flex items-center gap-1 shrink-0"></div>
+
+        <button id="btn-autopilot" onclick="toggleAutoPilot()" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200 transition cursor-pointer shrink-0">
+          Auto-Tour: OFF
+        </button>
+
+        <button onclick="jumpToFinalDestination()" class="min-h-[34px] px-2.5 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-xs font-semibold text-emerald-300 transition cursor-pointer shrink-0">
+          Finish →
         </button>
       </div>
-    </aside>
+    </div>
   </div>
+
+  <!-- FLOATING PROJECT DETAIL CARD (Mobile Bottom Sheet / Desktop Right Dock) -->
+  <aside id="project-card" class="card-hidden fixed md:right-6 md:top-24 z-30 panel-solid rounded-3xl overflow-hidden flex flex-col max-h-[82vh]">
+    <div id="card-header" class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <span id="card-sector-tag" class="text-[11px] font-display font-bold uppercase tracking-widest text-sky-300 block">Planet 01</span>
+        <h2 id="card-title" class="text-base sm:text-lg font-bold text-white leading-snug">HealthInsight Analytics</h2>
+      </div>
+      <button onclick="hideProjectCard()" title="Close Panel" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer shrink-0">
+        ✕
+      </button>
+    </div>
+
+    <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4">
+      <div class="relative group rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 shadow-inner">
+        <div id="dashboard-preview-container" onclick="openDashboardLightbox()" class="w-full aspect-[16/9] cursor-pointer"></div>
+        <button
+          onclick="openDashboardLightbox()"
+          class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-lg bg-slate-950/90 hover:bg-sky-500 text-white hover:text-slate-950 border border-slate-600 text-[11px] font-bold flex items-center gap-1.5 shadow-lg transition cursor-pointer"
+        >
+          <span>🔍 Expand Dashboard</span>
+        </button>
+      </div>
+
+      <p id="card-summary" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-2">
+        <div id="card-findings-heading" class="text-xs font-bold uppercase tracking-wider text-sky-400">Key Findings</div>
+        <ul id="card-findings-list" class="space-y-1.5 text-xs text-slate-200 list-disc pl-4"></ul>
+      </div>
+
+      <div id="card-tools-row" class="text-xs text-slate-300 font-medium pt-0.5"></div>
+    </div>
+
+    <div class="px-4 sm:px-5 py-3 bg-slate-950/95 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <button id="btn-prev-planet" onclick="flyToPrevPlanet()" class="min-h-[40px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold text-slate-200 transition cursor-pointer">
+        ← Prev
+      </button>
+      <button onclick="openAllProjectsModal('projects')" class="min-h-[40px] px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-300 transition cursor-pointer">
+        All 4
+      </button>
+      <button id="btn-next-planet" onclick="flyToNextPlanet()" class="btn-mission min-h-[40px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider text-white flex items-center gap-1.5 cursor-pointer">
+        <span id="btn-next-planet-text">Next Planet →</span>
+      </button>
+    </div>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- FULL-SCREEN DASHBOARD LIGHTBOX MODAL                                  -->
   <!-- ===================================================================== -->
-  <div id="dashboard-lightbox" onclick="closeDashboardLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-slate-950/92 backdrop-blur-md">
+  <div id="dashboard-lightbox" onclick="closeDashboardLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8 bg-slate-950/92 backdrop-blur-md">
     <div onclick="event.stopPropagation()" class="panel-solid w-full max-w-5xl rounded-3xl p-4 sm:p-6 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
           <span id="lightbox-tag" class="text-[11px] uppercase tracking-widest text-sky-400 font-bold">Dashboard Inspection</span>
-          <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white">HealthInsight Analytics</h3>
+          <h3 id="lightbox-title" class="text-base sm:text-xl font-bold text-white">HealthInsight Analytics</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="closeDashboardLightbox()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold cursor-pointer">
-            ✕
-          </button>
-        </div>
+        <button onclick="closeDashboardLightbox()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold cursor-pointer">
+          ✕
+        </button>
       </div>
 
       <div id="lightbox-body" class="w-full aspect-[16/9] rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 shadow-2xl"></div>
@@ -405,7 +656,7 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           Mission Complete • All 4 Worlds Explored
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
+        <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
           Are you ready to start your journey?
         </h2>
         <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
@@ -493,58 +744,6 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- EDIT PROFILE MODAL                                                    -->
-  <!-- ===================================================================== -->
-  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-    <div class="panel-solid w-full max-w-lg rounded-3xl p-6 max-h-[90vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-bold text-white">Edit Your Portfolio Profile</h3>
-        <button onclick="closeEditModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white cursor-pointer">✕</button>
-      </div>
-
-      <form onsubmit="saveCustomInfo(event)" class="space-y-3.5 text-sm">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Full Name</label>
-          <input id="input-name" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Professional Headline</label>
-          <input id="input-role" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">About Me Bio</label>
-          <textarea id="input-about" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none resize-none"></textarea>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Email</label>
-            <input id="input-email" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">LinkedIn</label>
-            <input id="input-linkedin" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">GitHub / Kaggle</label>
-            <input id="input-github" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Phone Number</label>
-            <input id="input-location" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:border-sky-400 focus:outline-none" />
-          </div>
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Cancel</button>
-          <button type="submit" class="btn-mission px-5 py-2 rounded-xl text-white font-semibold cursor-pointer">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none pill-solid px-4 py-2.5 rounded-full border border-sky-400/50 text-xs sm:text-sm font-medium text-sky-200">
     Notification
@@ -573,7 +772,7 @@
 
     function loadProfile() {
       try {
-        const saved = localStorage.getItem('astro_portfolio_profile_v5');
+        const saved = localStorage.getItem('astro_portfolio_profile_v7');
         if (saved) {
           currentProfile = { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
         }
@@ -592,14 +791,23 @@
       setElText('display-role', currentProfile.role);
       setElText('display-tagline', currentProfile.tagline);
       setElText('display-about', currentProfile.about);
+      setElText('modal-about-text', currentProfile.about);
       setElText('contact-email-display', currentProfile.email);
       setElText('contact-linkedin-display', currentProfile.linkedin);
       setElText('contact-github-display', currentProfile.github);
       setElText('contact-location-display', currentProfile.location);
+      setElText('modal-contact-email', currentProfile.email);
+      setElText('modal-contact-linkedin', currentProfile.linkedin);
+      setElText('modal-contact-github', currentProfile.github);
+      setElText('modal-contact-phone', currentProfile.location);
 
       const avatarImg = document.getElementById('profile-avatar');
+      const modalAvatarImg = document.getElementById('modal-profile-avatar');
       if (avatarImg && currentProfile.avatar) {
         avatarImg.src = currentProfile.avatar;
+      }
+      if (modalAvatarImg && currentProfile.avatar) {
+        modalAvatarImg.src = currentProfile.avatar;
       }
     }
 
@@ -611,51 +819,13 @@
         currentProfile.avatar = e.target.result;
         applyProfileToDOM();
         try {
-          localStorage.setItem('astro_portfolio_profile_v5', JSON.stringify(currentProfile));
+          localStorage.setItem('astro_portfolio_profile_v7', JSON.stringify(currentProfile));
         } catch (err) {
           console.warn('Storage quota exceeded for avatar image.');
         }
         showToast('Profile photo updated!');
       };
       reader.readAsDataURL(file);
-    }
-
-    function openEditModal() {
-      document.getElementById('input-name').value = currentProfile.name;
-      document.getElementById('input-role').value = currentProfile.role;
-      document.getElementById('input-about').value = currentProfile.about;
-      document.getElementById('input-email').value = currentProfile.email;
-      document.getElementById('input-linkedin').value = currentProfile.linkedin;
-      document.getElementById('input-github').value = currentProfile.github;
-      document.getElementById('input-location').value = currentProfile.location;
-      const modal = document.getElementById('edit-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEditModal() {
-      const modal = document.getElementById('edit-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveCustomInfo(event) {
-      event.preventDefault();
-      currentProfile.name = document.getElementById('input-name').value.trim() || DEFAULT_PROFILE.name;
-      currentProfile.role = document.getElementById('input-role').value.trim() || DEFAULT_PROFILE.role;
-      currentProfile.about = document.getElementById('input-about').value.trim() || DEFAULT_PROFILE.about;
-      currentProfile.email = document.getElementById('input-email').value.trim() || DEFAULT_PROFILE.email;
-      currentProfile.linkedin = document.getElementById('input-linkedin').value.trim() || DEFAULT_PROFILE.linkedin;
-      currentProfile.github = document.getElementById('input-github').value.trim() || DEFAULT_PROFILE.github;
-      currentProfile.location = document.getElementById('input-location').value.trim() || DEFAULT_PROFILE.location;
-      try {
-        localStorage.setItem('astro_portfolio_profile_v5', JSON.stringify(currentProfile));
-      } catch (err) {
-        console.warn('Could not save profile:', err);
-      }
-      applyProfileToDOM();
-      closeEditModal();
-      showToast('Profile saved successfully!');
     }
 
     // =========================================================================
@@ -687,21 +857,27 @@
     }
 
     // =========================================================================
-    // 3. DASHBOARD PLANETS DATA & VECTOR DASHBOARD REPLICAS
+    // 3. DASHBOARD PLANETS DATA & ACCURATE ANALYTICAL DESCRIPTIONS
     // =========================================================================
     const PLANETS_DATA = [
       {
         id: 'healthcare',
         shortName: 'HealthInsight',
         sectorTag: 'Planet 01 • Healthcare BI',
-        title: 'HealthInsight Executive Overview',
-        tools: ['Power BI', 'DAX', 'SQL'],
+        title: 'HealthInsight Analytics – Healthcare Appointments Dashboard',
+        tools: ['Power BI', 'Power Query', 'DAX', 'Data Modeling', 'Data Visualization'],
         themePrimary: '#064e3b',
         themeSecondary: '#2dd4bf',
         radius: 2.35,
         position: new THREE.Vector3(-12.5, 0, -8.5),
-        summary: 'An interactive Power BI executive report analyzing 100K clinical appointments, tracking completion vs. cancellation bottlenecks and $80.14M in billed revenue across public and private clinics.',
-        highlight: 'Key Impact: Uncovered specialty alignment gaps and top visit drivers to streamline clinic scheduling.',
+        summary: 'Developed an interactive Power BI report analyzing 100K healthcare appointments across 50 clinics, tracking billed/payment amounts ($80.14M) and operational bottlenecks.',
+        findingsLabel: 'Key Findings',
+        findings: [
+          'Analyzed appointment completion, cancellation, and pending patterns.',
+          'Identified clinics with higher-than-average cancellation rates.',
+          'Examined doctor–clinic mapping and highlighted data validation needs.',
+          'Analyzed patient demographics, insurance coverage, and treatment costs.'
+        ],
         customImage: 'health.png'
       },
       {
@@ -715,7 +891,12 @@
         radius: 2.25,
         position: new THREE.Vector3(12.5, 0, -9.5),
         summary: 'Exploratory biological trait dashboard across 101 species comparing vertebrate ratios (82%), egg-laying vs. milk production, leg count distributions, and land/aquatic/air habitats.',
-        highlight: 'Key Impact: Built a full trait correlation matrix revealing strong evolutionary feature clusters.',
+        findingsLabel: 'Key Findings',
+        findings: [
+          'Built a full trait correlation matrix revealing strong evolutionary feature clusters.',
+          'Quantified habitat distributions across terrestrial (64%) and aquatic (36%) species.',
+          'Mapped behavioral patterns comparing predator vs. domestic species across classes.'
+        ],
         customImage: 'zoo.png'
       },
       {
@@ -729,7 +910,12 @@
         radius: 2.4,
         position: new THREE.Vector3(13.5, 0, 9.5),
         summary: 'Performance analytics across 6,000 streaming titles evaluating 46.1B 28-day views, 26.2% Top-10 hit rates, genre velocity, and seasonal release timing against a $91.3B content budget.',
-        highlight: 'Key Impact: Demonstrated that franchise titles achieve a 34% hit rate and December releases peak at 31%.',
+        findingsLabel: 'Key Findings',
+        findings: [
+          'Identified that franchise titles reach a 34% hit rate compared to standalone releases.',
+          'Uncovered seasonal release indicators showing December premieres peak at a 31% hit rate.',
+          'Benchmarked genre viewership velocity across 28-day post-launch windows.'
+        ],
         customImage: 'netflix.png'
       },
       {
@@ -743,7 +929,12 @@
         radius: 2.3,
         position: new THREE.Vector3(-13.0, 0, 9.5),
         summary: 'Statistical pricing study of 53,940 diamonds modeling how carat weight, cut quality, color grade (D–J), and clarity drive market valuation from a $2,401 median up to $18,823.',
-        highlight: 'Key Impact: Mapped a Cut × Color pricing heatmap isolating high-margin premium inventory segments.',
+        findingsLabel: 'Key Findings',
+        findings: [
+          'Mapped a Cut × Color pricing heatmap highlighting high-margin inventory segments.',
+          'Modeled exponential carat-to-price scaling across Ideal (40% share) and Premium cuts.',
+          'Evaluated clarity and color interactions to guide inventory valuation benchmarks.'
+        ],
         customImage: 'diamonds.png'
       }
     ];
@@ -759,7 +950,6 @@
           <text x="45" y="101" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">Overview</text>
           <text x="108" y="34" fill="#ffffff" font-size="22" font-weight="bold" font-family="sans-serif">Executive Overview</text>
           <text x="108" y="52" fill="#5eead4" font-size="11" font-family="sans-serif">How efficiently is the healthcare system performing?</text>
-          <!-- KPI Row -->
           <rect x="108" y="64" width="106" height="58" rx="8" fill="#ffffff"/>
           <text x="161" y="82" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Total Appointments</text>
           <text x="161" y="108" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">100.00K</text>
@@ -770,12 +960,11 @@
           <text x="389" y="82" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Cancellation Rate</text>
           <text x="389" y="108" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">33.15%</text>
           <rect x="450" y="64" width="106" height="58" rx="8" fill="#ffffff"/>
-          <text x="503" y="82" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Total Billed</text>
+          <text x="503" y="82" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Billed / Payments</text>
           <text x="503" y="108" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">$80.14M</text>
           <rect x="564" y="64" width="112" height="58" rx="8" fill="#ffffff"/>
           <text x="620" y="82" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Dr-Clinic Align %</text>
           <text x="620" y="108" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">2.04%</text>
-          <!-- Charts Row -->
           <rect x="108" y="132" width="185" height="165" rx="8" fill="#ffffff"/>
           <text x="120" y="150" fill="#064e3b" font-size="11" font-weight="bold" font-family="sans-serif">Appointments Trend</text>
           <polyline points="124,265 144,185 168,180 192,190 216,178 240,182 264,195 280,218" fill="none" stroke="#e11d48" stroke-width="2.5"/>
@@ -792,7 +981,6 @@
           <rect x="556" y="208" width="92" height="10" rx="2" fill="#94a3b8"/>
           <rect x="556" y="228" width="88" height="10" rx="2" fill="#fca5a5"/>
           <rect x="556" y="248" width="84" height="10" rx="2" fill="#f87171"/>
-          <!-- Bottom Stacked Bar -->
           <rect x="108" y="306" width="568" height="122" rx="8" fill="#ffffff"/>
           <text x="122" y="325" fill="#064e3b" font-size="11" font-weight="bold" font-family="sans-serif">Appointments by Clinic Type &amp; Status (Public vs Private)</text>
           <rect x="235" y="340" width="90" height="24" fill="#5eead4"/>
@@ -801,7 +989,6 @@
           <rect x="445" y="356" width="90" height="18" fill="#5eead4"/>
           <rect x="445" y="374" width="90" height="19" fill="#0d9488"/>
           <rect x="445" y="393" width="90" height="19" fill="#f87171"/>
-          <!-- Right Filters Panel -->
           <rect x="690" y="64" width="96" height="364" rx="8" fill="#042f32" stroke="#0d9488" stroke-width="1"/>
           <text x="738" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold" font-family="sans-serif">Filters</text>
           <rect x="698" y="108" width="80" height="24" rx="4" fill="#06373a" stroke="#5eead4"/>
@@ -819,7 +1006,6 @@
           <text x="99" y="40" text-anchor="middle" fill="#5c3d1e" font-size="13" font-weight="bold" font-family="sans-serif">WILD ATLAS</text>
           <text x="192" y="36" fill="#0f172a" font-size="22" font-weight="bold" font-family="sans-serif">Zoo Animals Traits Analysis</text>
           <text x="192" y="52" fill="#64748b" font-size="11" font-family="sans-serif">101 animals | Physical traits, habitat &amp; behavior</text>
-          <!-- KPI Row -->
           <rect x="24" y="68" width="118" height="56" rx="8" fill="#ffffff"/>
           <rect x="24" y="68" width="5" height="56" rx="2" fill="#78350f"/>
           <text x="42" y="96" fill="#0f172a" font-size="18" font-weight="bold" font-family="sans-serif">101</text>
@@ -844,7 +1030,6 @@
           <rect x="654" y="68" width="5" height="56" rx="2" fill="#9a3412"/>
           <text x="672" y="96" fill="#0f172a" font-size="18" font-weight="bold" font-family="sans-serif">55%</text>
           <text x="672" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Predators</text>
-          <!-- Middle Row -->
           <rect x="34" y="138" width="235" height="142" rx="10" fill="#ffffff"/>
           <text x="50" y="158" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Trait Prevalence (%)</text>
           <rect x="75" y="170" width="160" height="10" rx="2" fill="#78350f"/>
@@ -865,7 +1050,6 @@
           <rect x="610" y="230" width="32" height="32" fill="#92623a"/>
           <rect x="660" y="178" width="32" height="84" fill="#92623a"/>
           <rect x="710" y="202" width="32" height="60" fill="#92623a"/>
-          <!-- Bottom Row -->
           <rect x="34" y="292" width="235" height="140" rx="10" fill="#ffffff"/>
           <text x="50" y="312" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Habitat Split</text>
           <circle cx="151" cy="372" r="36" fill="none" stroke="#78350f" stroke-width="14" stroke-dasharray="105 226"/>
@@ -892,7 +1076,6 @@
           <text x="54" y="36" fill="#ffffff" font-size="22" font-weight="bold" font-family="sans-serif">Streaming Titles Performance</text>
           <text x="54" y="52" fill="#a3a3a3" font-size="11" font-family="sans-serif">6,000 titles | Views, hit rate, genres, budget &amp; release timing</text>
           <line x1="24" y1="60" x2="776" y2="60" stroke="#e50914" stroke-width="2"/>
-          <!-- KPI Row -->
           <rect x="24" y="70" width="118" height="54" rx="8" fill="#1f1f1f"/>
           <rect x="24" y="74" width="4" height="46" fill="#e50914"/>
           <text x="38" y="96" fill="#ffffff" font-size="17" font-weight="bold" font-family="sans-serif">6,000</text>
@@ -917,7 +1100,6 @@
           <rect x="654" y="74" width="4" height="46" fill="#e5e7eb"/>
           <text x="668" y="96" fill="#ffffff" font-size="17" font-weight="bold" font-family="sans-serif">7.7M</text>
           <text x="668" y="113" fill="#9ca3af" font-size="9" font-family="sans-serif">Avg Views / Title</text>
-          <!-- Middle Row -->
           <rect x="34" y="138" width="235" height="142" rx="10" fill="#1f1f1f"/>
           <text x="50" y="158" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">Avg 28-Day Views by Genre</text>
           <rect x="75" y="170" width="160" height="10" rx="2" fill="#e50914"/>
@@ -936,7 +1118,6 @@
           <rect x="608" y="196" width="36" height="68" fill="#e5e7eb"/>
           <rect x="658" y="186" width="36" height="78" fill="#e5e7eb"/>
           <rect x="708" y="190" width="36" height="74" fill="#e5e7eb"/>
-          <!-- Bottom Row -->
           <rect x="34" y="292" width="235" height="140" rx="10" fill="#1f1f1f"/>
           <text x="50" y="312" fill="#ffffff" font-size="11" font-weight="bold" font-family="sans-serif">Release Year Trend</text>
           <polyline points="56,410 85,375 114,370 143,332 172,348 201,375 230,355 254,368" fill="none" stroke="#e50914" stroke-width="2.5"/>
@@ -963,44 +1144,35 @@
       diamonds: `
         <svg viewBox="0 0 800 450" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
           <rect width="800" height="450" fill="#f1f5f9"/>
-          <!-- Header -->
           <polygon points="42,22 56,22 63,32 49,50 35,32" fill="#0ea5e9"/>
           <text x="72" y="42" fill="#0f172a" font-size="15" font-weight="bold" font-family="sans-serif">GEMLYTICS</text>
           <text x="175" y="36" fill="#0f172a" font-size="22" font-weight="bold" font-family="sans-serif">Diamonds Price Analysis</text>
           <text x="175" y="52" fill="#64748b" font-size="11" font-family="sans-serif">53,940 diamonds | Price, carat, cut, color &amp; clarity</text>
           <line x1="24" y1="60" x2="776" y2="60" stroke="#0ea5e9" stroke-width="2"/>
-          <!-- KPI Row -->
           <rect x="24" y="70" width="118" height="54" rx="8" fill="#ffffff"/>
           <rect x="24" y="74" width="4" height="46" fill="#0ea5e9"/>
           <text x="38" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">53,940</text>
           <text x="38" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Total Diamonds</text>
-
           <rect x="150" y="70" width="118" height="54" rx="8" fill="#ffffff"/>
           <rect x="150" y="74" width="4" height="46" fill="#6366f1"/>
           <text x="164" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">$3,933</text>
           <text x="164" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Average Price</text>
-
           <rect x="276" y="70" width="118" height="54" rx="8" fill="#ffffff"/>
           <rect x="276" y="74" width="4" height="46" fill="#8b5cf6"/>
           <text x="290" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">$2,401</text>
           <text x="290" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Median Price</text>
-
           <rect x="402" y="70" width="118" height="54" rx="8" fill="#ffffff"/>
           <rect x="402" y="74" width="4" height="46" fill="#7c3aed"/>
           <text x="416" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">0.80</text>
           <text x="416" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Average Carat</text>
-
           <rect x="528" y="70" width="118" height="54" rx="8" fill="#ffffff"/>
           <rect x="528" y="74" width="4" height="46" fill="#a855f7"/>
           <text x="542" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">$18,823</text>
           <text x="542" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Highest Price</text>
-
           <rect x="654" y="70" width="122" height="54" rx="8" fill="#ffffff"/>
           <rect x="654" y="74" width="4" height="46" fill="#2563eb"/>
           <text x="668" y="96" fill="#0f172a" font-size="17" font-weight="bold" font-family="sans-serif">40%</text>
           <text x="668" y="113" fill="#64748b" font-size="9" font-family="sans-serif">Ideal Cut Share</text>
-
-          <!-- Middle Row -->
           <rect x="34" y="138" width="235" height="142" rx="10" fill="#ffffff"/>
           <text x="50" y="158" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Average Price by Cut</text>
           <rect x="55" y="185" width="26" height="78" fill="#0ea5e9"/>
@@ -1008,7 +1180,6 @@
           <rect x="131" y="193" width="26" height="70" fill="#0ea5e9"/>
           <rect x="169" y="180" width="26" height="83" fill="#0ea5e9"/>
           <rect x="207" y="204" width="26" height="59" fill="#0ea5e9"/>
-
           <rect x="282" y="138" width="235" height="142" rx="10" fill="#ffffff"/>
           <text x="298" y="158" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Average Price by Color (D–J)</text>
           <rect x="304" y="212" width="20" height="51" fill="#6366f1"/>
@@ -1018,7 +1189,6 @@
           <rect x="416" y="188" width="20" height="75" fill="#6366f1"/>
           <rect x="444" y="178" width="20" height="85" fill="#6366f1"/>
           <rect x="472" y="174" width="20" height="89" fill="#6366f1"/>
-
           <rect x="530" y="138" width="236" height="142" rx="10" fill="#ffffff"/>
           <text x="546" y="158" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Average Price by Clarity</text>
           <rect x="552" y="198" width="18" height="65" fill="#8b5cf6"/>
@@ -1029,8 +1199,6 @@
           <rect x="682" y="210" width="18" height="53" fill="#8b5cf6"/>
           <rect x="708" y="222" width="18" height="41" fill="#8b5cf6"/>
           <rect x="734" y="216" width="18" height="47" fill="#8b5cf6"/>
-
-          <!-- Bottom Row -->
           <rect x="34" y="292" width="235" height="140" rx="10" fill="#ffffff"/>
           <text x="50" y="312" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Carat vs Price</text>
           <path d="M58,412 Q125,392 165,332 T245,320" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="3 3"/>
@@ -1038,7 +1206,6 @@
           <circle cx="132" cy="374" r="4" fill="#7c3aed"/>
           <circle cx="168" cy="348" r="4" fill="#7c3aed"/>
           <circle cx="204" cy="330" r="3" fill="#7c3aed"/>
-
           <rect x="282" y="292" width="235" height="140" rx="10" fill="#ffffff"/>
           <text x="298" y="312" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Price Distribution</text>
           <rect x="308" y="328" width="14" height="86" fill="#a855f7"/>
@@ -1049,7 +1216,6 @@
           <rect x="378" y="400" width="14" height="14" fill="#a855f7"/>
           <rect x="392" y="404" width="14" height="10" fill="#a855f7"/>
           <rect x="406" y="407" width="14" height="7" fill="#a855f7"/>
-
           <rect x="530" y="292" width="236" height="140" rx="10" fill="#ffffff"/>
           <text x="546" y="312" fill="#0f172a" font-size="11" font-weight="bold" font-family="sans-serif">Avg Price: Cut × Color Heatmap</text>
           <rect x="556" y="325" width="184" height="88" fill="#c7d2fe"/>
@@ -1059,22 +1225,6 @@
         </svg>
       `
     };
-
-    function handleDashboardImageUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        PLANETS_DATA[currentPlanetIndex].customImage = e.target.result;
-        renderDashboardVisual(currentPlanetIndex);
-        const lb = document.getElementById('dashboard-lightbox');
-        if (lb && !lb.classList.contains('hidden')) {
-          renderLightboxVisual(currentPlanetIndex);
-        }
-        showToast(`Dashboard image updated for ${PLANETS_DATA[currentPlanetIndex].shortName}!`);
-      };
-      reader.readAsDataURL(file);
-    }
 
     // =========================================================================
     // 5. REALISTIC 3D PLANET TEXTURES, BUMP MAPS & THEMATIC SCULPTURES
@@ -1131,10 +1281,9 @@
 
       for (let py = 0; py < height; py++) {
         const v = py / height;
-        const lat = Math.abs(v - 0.5) * 2; // 0 at equator, 1 at poles
+        const lat = Math.abs(v - 0.5) * 2;
 
         for (let px = 0; px < width; px++) {
-          // Seamless cylindrical UV mapping
           const angle = (px / width) * Math.PI * 2;
           const nx = Math.cos(angle) * 2.2 + 3.0;
           const nz = Math.sin(angle) * 2.2 + 3.0;
@@ -1147,9 +1296,8 @@
           let bumpVal = Math.floor(elev * 255);
 
           if (id === 'healthcare') {
-            // Realistic Emerald-Teal Ocean World with Bioluminescent Reefs & Polar Ice
             if (lat > 0.84 + detail * 0.08) {
-              r = 225; g = 248; b = 245; // Polar ice caps
+              r = 225; g = 248; b = 245;
               bumpVal = 210;
             } else if (elev < 0.52) {
               const depth = elev / 0.52;
@@ -1158,11 +1306,9 @@
               b = 58 + depth * 95;
               bumpVal = 65;
             } else if (elev < 0.57) {
-              // Turquoise coastal reefs
               r = 45; g = 212; b = 191;
               bumpVal = 110;
             } else {
-              // Lush teal-emerald continents
               const h = (elev - 0.57) / 0.43;
               r = 16 + h * 45;
               g = 110 + h * 70;
@@ -1170,20 +1316,16 @@
               bumpVal = 140 + Math.floor(h * 115);
             }
           } else if (id === 'zoo') {
-            // Realistic Savanna & Golden Desert Biosphere with Oasis Rivers
             if (elev < 0.36) {
-              // Deep oasis lakes & rivers
               r = 18; g = 92; b = 115;
               bumpVal = 50;
             } else if (elev < 0.55) {
-              // Lush savanna grasslands
               const gMix = (elev - 0.36) / 0.19;
               r = 95 + gMix * 85;
               g = 128 + gMix * 32;
               b = 42 + gMix * 24;
               bumpVal = 120 + gMix * 40;
             } else {
-              // Warm ochre canyons & sandstone plateaus
               const m = (elev - 0.55) / 0.45;
               r = 175 + m * 68;
               g = 118 + m * 58;
@@ -1191,18 +1333,14 @@
               bumpVal = 160 + Math.floor(m * 95);
             }
           } else if (id === 'streaming') {
-            // Realistic Volcanic Obsidian World with Glowing Magma Fissures
             const ridge = Math.abs(elev - 0.5);
             if (ridge < 0.032) {
-              // Glowing crimson lava rivers
               r = 235; g = 25; b = 35;
               bumpVal = 40;
             } else if (ridge < 0.065) {
-              // Heated ember crust
               r = 125; g = 18; b = 22;
               bumpVal = 110;
             } else {
-              // Dark basaltic rock & ash plains
               const rock = 18 + detail * 38;
               r = rock + 8;
               g = rock;
@@ -1210,16 +1348,13 @@
               bumpVal = 130 + Math.floor(detail * 125);
             }
           } else if (id === 'diamonds') {
-            // Realistic Crystalline Ice & Sapphire Geode Planet
             const facet = Math.abs(Math.sin((elev * 9 + detail * 4) * Math.PI));
             if (elev < 0.44) {
-              // Deep sapphire ocean
               r = 15 + facet * 30;
               g = 55 + facet * 85;
               b = 145 + facet * 95;
               bumpVal = 70;
             } else {
-              // Glacial diamond mountains & amethyst ridges
               const h = (elev - 0.44) / 0.56;
               r = 95 + h * 135 + facet * 25;
               g = 145 + h * 95 + facet * 15;
@@ -1315,17 +1450,14 @@
       });
     }
 
-    // Build Custom 3D Sculptures on Each Planet!
     function attachThematic3DProps(group, pData) {
       const r = pData.radius;
       const animatedProps = [];
 
       if (pData.id === 'healthcare') {
-        // 1. Running 3D Doctors around the Planet's Equator!
         const runnerPivot = new THREE.Group();
         for (let d = 0; d < 2; d++) {
           const doctor = new THREE.Group();
-          // White lab coat body
           const coat = new THREE.Mesh(
             new THREE.CylinderGeometry(0.18, 0.24, 0.65, 12),
             new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 })
@@ -1333,7 +1465,6 @@
           coat.position.y = 0.45;
           doctor.add(coat);
 
-          // Head
           const head = new THREE.Mesh(
             new THREE.SphereGeometry(0.18, 12, 12),
             new THREE.MeshStandardMaterial({ color: 0xfde68a })
@@ -1341,7 +1472,6 @@
           head.position.y = 0.92;
           doctor.add(head);
 
-          // Teal surgical mask / cap
           const cap = new THREE.Mesh(
             new THREE.CylinderGeometry(0.18, 0.19, 0.08, 12),
             new THREE.MeshStandardMaterial({ color: 0x0d9488 })
@@ -1349,14 +1479,12 @@
           cap.position.y = 1.04;
           doctor.add(cap);
 
-          // Animated running legs
           const legL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.35, 0.1), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
           legL.position.set(-0.09, 0.16, 0);
           const legR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.35, 0.1), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
           legR.position.set(0.09, 0.16, 0);
           doctor.add(legL, legR);
 
-          // Place doctor on surface
           const angle = d * Math.PI;
           const holder = new THREE.Group();
           doctor.position.set(0, r, 0);
@@ -1369,7 +1497,6 @@
         group.add(runnerPivot);
         animatedProps.push({ type: 'orbit', obj: runnerPivot, speed: 0.9, axis: 'z' });
 
-        // 2. Orbiting Two-Tone Medicine Capsules (Red & White Pills) & Medical Crosses
         const medOrbit = new THREE.Group();
         for (let i = 0; i < 6; i++) {
           const pill = new THREE.Group();
@@ -1391,7 +1518,6 @@
           medOrbit.add(pill);
         }
 
-        // Glowing 3D Medical Cross Beacon on North Pole
         const crossGroup = new THREE.Group();
         const crossMat = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x0d9488, emissiveIntensity: 0.8 });
         crossGroup.add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.9, 0.22), crossMat));
@@ -1403,29 +1529,24 @@
         animatedProps.push({ type: 'orbit', obj: medOrbit, speed: 0.65, axis: 'y' });
 
       } else if (pData.id === 'zoo') {
-        // 1. Tall Sculpted 3D Giraffe Neck & Head Peeking Out of the Planet!
         const giraffe = new THREE.Group();
         const giraffeSkin = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
         const spotMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 });
 
-        // Long neck emerging from surface
         const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.34, 2.3, 14), giraffeSkin);
         neck.position.y = 1.1;
         giraffe.add(neck);
 
-        // Brown spots along neck
         for (let s = 0; s < 4; s++) {
           const spot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), spotMat);
           spot.position.set(s % 2 === 0 ? 0.2 : -0.2, 0.6 + s * 0.4, 0.14);
           giraffe.add(spot);
         }
 
-        // Giraffe Head & Snout
         const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.68), giraffeSkin);
         head.position.set(0, 2.25, 0.18);
         giraffe.add(head);
 
-        // Two Ossicones (Horns) & Ears
         [-0.12, 0.12].forEach(xOff => {
           const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.28, 8), spotMat);
           horn.position.set(xOff, 2.54, 0.05);
@@ -1436,7 +1557,6 @@
           giraffe.add(ear);
         });
 
-        // Eyes
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
         [-0.22, 0.22].forEach(xOff => {
           const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), eyeMat);
@@ -1449,7 +1569,6 @@
         group.add(giraffe);
         animatedProps.push({ type: 'nod', obj: giraffe });
 
-        // 2. Savanna Acacia Trees & Roaming Wildlife Silhouettes
         for (let t = 0; t < 4; t++) {
           const treeMount = new THREE.Group();
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.7, 8), spotMat);
@@ -1476,13 +1595,11 @@
         animatedProps.push({ type: 'orbit', obj: wildlifeOrbit, speed: 0.45, axis: 'y' });
 
       } else if (pData.id === 'streaming') {
-        // 1. 3D Cinema Clapperboard (Action Sign) on Top of Planet!
         const clapperGroup = new THREE.Group();
         const slate = new THREE.Mesh(
           new THREE.BoxGeometry(1.4, 1.0, 0.14),
           new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.3 })
         );
-        // Red Action Play Triangle on slate
         const playTri = new THREE.Mesh(
           new THREE.ConeGeometry(0.28, 0.45, 3),
           new THREE.MeshStandardMaterial({ color: 0xe50914, emissive: 0xb91c1c, emissiveIntensity: 0.7 })
@@ -1491,7 +1608,6 @@
         playTri.position.set(0.04, -0.05, 0.1);
         slate.add(playTri);
 
-        // Hinged Top Clapper Stick
         const clapperStick = new THREE.Mesh(
           new THREE.BoxGeometry(1.42, 0.22, 0.15),
           new THREE.MeshStandardMaterial({ color: 0xf8fafc })
@@ -1505,10 +1621,7 @@
         group.add(clapperGroup);
         animatedProps.push({ type: 'clap', obj: clapperStick });
 
-        // 2. Orbiting Cinema Film Reels & Glowing Curved Ad Banners!
         const cinemaOrbit = new THREE.Group();
-
-        // Two Film Reels
         for (let f = 0; f < 2; f++) {
           const reel = new THREE.Mesh(
             new THREE.CylinderGeometry(0.75, 0.75, 0.16, 20),
@@ -1520,7 +1633,6 @@
           cinemaOrbit.add(reel);
         }
 
-        // Two Glowing Billboard Ad Banners ("TOP 10 HIT" & "STREAMING")
         const bannerColors = [0xe50914, 0xf59e0b];
         for (let b = 0; b < 2; b++) {
           const bannerGeo = new THREE.CylinderGeometry(r + 1.45, r + 1.45, 0.75, 24, 1, true, b * Math.PI - 0.45, 0.9);
@@ -1539,7 +1651,6 @@
         animatedProps.push({ type: 'orbit', obj: cinemaOrbit, speed: 0.55, axis: 'y' });
 
       } else if (pData.id === 'diamonds') {
-        // 1. Sparkling Protruding 3D Diamonds & Crystals Covering the Planet!
         const gemColors = [0x38bdf8, 0x818cf8, 0xc084fc, 0xf472b6, 0xe0f2fe];
         const gemDirs = [
           new THREE.Vector3(0, 1, 0),
@@ -1570,7 +1681,6 @@
           group.add(diamond);
         });
 
-        // 2. Shimmering Crystalline Ring
         const ring = new THREE.Mesh(
           new THREE.RingGeometry(r * 1.4, r * 1.95, 64),
           new THREE.MeshBasicMaterial({ color: 0xa855f7, side: THREE.DoubleSide, transparent: true, opacity: 0.48 })
@@ -1654,6 +1764,7 @@
       buildPlanetsAndTrajectory();
       buildCompactSpaceship();
       buildHUDControls();
+      buildProjectsDirectory();
 
       window.addEventListener('resize', onWindowResize);
       setupPointerControls(renderer.domElement);
@@ -1714,7 +1825,6 @@
         mesh.userData = { planetIndex: idx };
         group.add(mesh);
 
-        // Realistic Drifting Cloud Layer
         const cloudMesh = new THREE.Mesh(
           new THREE.SphereGeometry(pData.radius * 1.028, 48, 48),
           new THREE.MeshStandardMaterial({
@@ -1727,14 +1837,12 @@
         cloudMesh.userData = { planetIndex: idx };
         group.add(cloudMesh);
 
-        // Realistic Fresnel Atmospheric Rim Glow
         const atmo = new THREE.Mesh(
           new THREE.SphereGeometry(pData.radius * 1.18, 48, 48),
           createAtmosphereMaterial(pData.themeSecondary)
         );
         group.add(atmo);
 
-        // Top-down orbital ring around each planet's solar orbit
         const orbitRadius = pData.position.length();
         const solarOrbit = new THREE.Mesh(
           new THREE.RingGeometry(orbitRadius - 0.06, orbitRadius + 0.06, 96),
@@ -1743,7 +1851,6 @@
         solarOrbit.rotation.x = Math.PI / 2;
         scene.add(solarOrbit);
 
-        // Attach 3D Thematic Sculptures (Giraffe, Running Doctors, Clapperboard, Diamonds)
         const animatedProps = attachThematic3DProps(group, pData);
         animatedProps.push({ type: 'cloud', obj: cloudMesh, speed: 0.045 + idx * 0.01 });
 
@@ -1795,8 +1902,116 @@
     }
 
     // =========================================================================
-    // 7. TWO-STEP OPENING FLOW, TOP-DOWN MAP TOGGLE & PROJECT CARD
+    // 7. DIRECT RECRUITER DIRECTORY, OPENING FLOW & PROJECT CARD
     // =========================================================================
+    function buildProjectsDirectory() {
+      const grid = document.getElementById('projects-directory-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      PLANETS_DATA.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-slate-900/95 border border-slate-700/90 hover:border-sky-400/70 p-4 flex flex-col justify-between gap-3 transition';
+        const previewHtml = p.customImage
+          ? `<img src="${p.customImage}" alt="${p.title}" class="w-full h-full object-contain bg-slate-950" onerror="this.parentElement.innerHTML = DASHBOARD_SVGS['${p.id}']" />`
+          : DASHBOARD_SVGS[p.id];
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md" style="background: ${p.themePrimary}; color: ${p.themeSecondary};">
+                0${idx + 1} • ${p.shortName}
+              </span>
+              <span class="text-[11px] text-slate-400 font-semibold">${p.tools.slice(0, 3).join(' • ')}</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-white leading-snug">${p.title}</h4>
+            <div onclick="openProjectDirectly(${idx})" class="w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-800 bg-slate-950 cursor-pointer">
+              ${previewHtml}
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">${p.summary}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+            <button onclick="openProjectDirectly(${idx})" class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 text-xs font-bold transition cursor-pointer">
+              Inspect Findings
+            </button>
+            <button onclick="flyToProjectFromDirectory(${idx})" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition cursor-pointer">
+              3D Fly 🚀
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function scrollToModalSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openAllProjectsModal(focusSection = 'projects') {
+      const modal = document.getElementById('all-projects-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const sectionMap = {
+        about: 'modal-about-section',
+        skills: 'modal-skills-section',
+        education: 'modal-education-section',
+        projects: 'modal-projects-section',
+        contact: 'modal-contact-section'
+      };
+      const targetId = sectionMap[focusSection];
+      if (targetId) {
+        setTimeout(() => scrollToModalSection(targetId), 60);
+      }
+    }
+
+    function closeAllProjectsModal(event) {
+      if (event && event.target !== document.getElementById('all-projects-modal')) return;
+      const modal = document.getElementById('all-projects-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function ensureMissionEntered() {
+      if (!missionActive) {
+        missionActive = true;
+        const landing = document.getElementById('landing-screen');
+        landing.style.opacity = '0';
+        landing.classList.add('hidden');
+        document.getElementById('mission-hud').classList.remove('hidden');
+        document.getElementById('planet-markers-layer').classList.remove('hidden');
+      }
+    }
+
+    function launchDirectToProject(idx) {
+      ensureMissionEntered();
+      openProjectDirectly(idx);
+    }
+
+    function openProjectDirectly(idx) {
+      closeAllProjectsModal();
+      ensureMissionEntered();
+      stopAutoPilot();
+      isFlying = false;
+      isOverviewMode = false;
+      currentPlanetIndex = idx;
+      spaceshipGroup.position.copy(getShipOrbitSlot(idx));
+      visitedPlanets.add(idx);
+      updateMapToggleButton();
+      updateMissionHUD();
+      openProjectCard(idx);
+    }
+
+    function flyToProjectFromDirectory(idx) {
+      closeAllProjectsModal();
+      ensureMissionEntered();
+      stopAutoPilot();
+      flyToPlanet(idx);
+    }
+
     function goToIntroStep2() {
       const step1 = document.getElementById('intro-step-1');
       const step2 = document.getElementById('intro-step-2');
@@ -1854,35 +2069,16 @@
       if (!btn) return;
       if (isOverviewMode) {
         btn.classList.add('bg-sky-500', 'text-slate-950', 'border-sky-300');
-        btn.classList.remove('bg-sky-500/20', 'text-sky-200');
+        btn.classList.remove('bg-slate-800', 'text-slate-200');
       } else {
         btn.classList.remove('bg-sky-500', 'text-slate-950', 'border-sky-300');
-        btn.classList.add('bg-sky-500/20', 'text-sky-200');
+        btn.classList.add('bg-slate-800', 'text-slate-200');
       }
-    }
-
-    function returnToLanding() {
-      missionActive = false;
-      isOverviewMode = true;
-      stopAutoPilot();
-      hideProjectCard();
-      document.getElementById('final-screen').classList.add('hidden');
-      document.getElementById('final-screen').classList.remove('flex');
-      document.getElementById('mission-hud').classList.add('hidden');
-      document.getElementById('planet-markers-layer').classList.add('hidden');
-
-      goToIntroStep1();
-      const landing = document.getElementById('landing-screen');
-      landing.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        landing.style.opacity = '1';
-      });
     }
 
     function flyToPlanet(targetIndex) {
       if (targetIndex < 0 || targetIndex >= PLANETS_DATA.length) return;
 
-      // Always exit overview mode, close final screen if open, and allow redirecting mid-flight!
       const finalEl = document.getElementById('final-screen');
       if (finalEl && !finalEl.classList.contains('hidden')) {
         finalEl.classList.add('hidden');
@@ -1907,10 +2103,8 @@
         return;
       }
 
-      // Smooth curved arc directly from the ship's current position to the chosen planet
       const distance = startPos.distanceTo(endPos);
       const midPoint = startPos.clone().lerp(endPos, 0.5);
-      // Avoid clipping straight through the central star beacon
       if (midPoint.length() < 6.5) {
         midPoint.normalize().multiplyScalar(8.5);
       }
@@ -1919,7 +2113,7 @@
       const ctrl2 = midPoint.clone().lerp(endPos, 0.45).add(new THREE.Vector3(0, arcHeight * 0.9, 0));
 
       flightCurve = new THREE.CubicBezierCurve3(startPos, ctrl1, ctrl2, endPos);
-      flightDuration = Math.min(1.75, Math.max(1.15, distance * 0.045));
+      flightDuration = Math.min(1.65, Math.max(1.1, distance * 0.045));
       flightElapsed = 0;
       isFlying = true;
 
@@ -1956,7 +2150,7 @@
       if (autoPilotEnabled) {
         btn.textContent = 'Auto-Tour: ON';
         btn.classList.add('border-sky-400', 'text-sky-300');
-        showToast('Auto-Tour engaged: visiting all 5 planets');
+        showToast('Auto-Tour engaged: visiting all 4 planets');
         scheduleNextAutoPilotStep();
       } else {
         stopAutoPilot();
@@ -2041,7 +2235,17 @@
       renderDashboardVisual(index);
 
       document.getElementById('card-summary').textContent = p.summary;
-      document.getElementById('card-highlight').textContent = p.highlight;
+      document.getElementById('card-findings-heading').textContent = p.findingsLabel || 'Key Findings';
+
+      const findingsList = document.getElementById('card-findings-list');
+      findingsList.innerHTML = '';
+      (p.findings || []).forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        findingsList.appendChild(li);
+      });
+
+      document.getElementById('card-tools-row').innerHTML = `<span class="text-sky-400 font-semibold">Tools:</span> ${p.tools.join(', ')}`;
 
       document.getElementById('btn-prev-planet').disabled = index === 0;
       const nextText = document.getElementById('btn-next-planet-text');
@@ -2107,12 +2311,11 @@
       if (!noBtn) return;
 
       noDodgeCount++;
-      const maxX = Math.min(180, window.innerWidth * 0.25);
-      const maxY = 85;
+      const maxX = Math.min(160, window.innerWidth * 0.22);
+      const maxY = 75;
 
-      // Balanced, playful dodge that stays clearly visible inside the card
       const angle = Math.random() * Math.PI * 2;
-      const distance = 95 + Math.random() * 65;
+      const distance = 85 + Math.random() * 55;
       const offsetX = Math.max(-maxX, Math.min(maxX, Math.cos(angle) * distance));
       const offsetY = Math.max(-maxY, Math.min(maxY, Math.sin(angle) * distance));
 
@@ -2130,7 +2333,6 @@
       banner.classList.remove('hidden');
       contactGrid.classList.remove('hidden');
 
-      // Victory arpeggio chime
       playTone(523.25, 0.25, 'sine', 0.08);
       setTimeout(() => playTone(659.25, 0.25, 'sine', 0.08), 110);
       setTimeout(() => playTone(783.99, 0.35, 'sine', 0.09), 220);
@@ -2144,7 +2346,6 @@
       const icons = ['🌸', '🌹', '⭐', '🌟', '✨', '💫', '🎊', '🎉'];
       const ribbonColors = ['#38bdf8', '#f43f5e', '#fbbf24', '#34d399', '#a855f7', '#fb7185', '#60a5fa', '#f97316'];
 
-      // 1. Falling Flowers, Glowing Stars & Sparkles
       for (let i = 0; i < 55; i++) {
         const item = document.createElement('div');
         item.className = 'flower-petal';
@@ -2158,7 +2359,6 @@
         setTimeout(() => item.remove(), 5800);
       }
 
-      // 2. Colorful Fluttering Ribbons & Streamers
       for (let r = 0; r < 65; r++) {
         const ribbon = document.createElement('div');
         ribbon.className = 'celebration-ribbon';
@@ -2193,7 +2393,7 @@
       PLANETS_DATA.forEach((p, idx) => {
         const marker = document.createElement('button');
         marker.id = `planet-marker-${idx}`;
-        marker.className = 'planet-marker pill-solid px-3 py-1 rounded-full text-xs font-semibold text-white flex items-center gap-1.5';
+        marker.className = 'planet-marker pill-solid px-3 py-1.5 rounded-full text-xs font-semibold text-white flex items-center gap-1.5';
         marker.innerHTML = `
           <span class="w-2 h-2 rounded-full" style="background-color: ${p.themeSecondary}"></span>
           <span>0${idx + 1}. ${p.shortName}</span>
@@ -2208,10 +2408,10 @@
         pill.id = `quick-pill-${idx}`;
         pill.textContent = `0${idx + 1}`;
         pill.title = p.title;
-        pill.className = 'w-6 h-6 rounded-full text-[11px] font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-300 hover:text-white';
+        pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-300 hover:text-white shrink-0';
         pill.onclick = () => {
           stopAutoPilot();
-          flyToPlanet(idx);
+          openProjectDirectly(idx);
         };
         pillsContainer.appendChild(pill);
       });
@@ -2219,12 +2419,14 @@
 
     function updateMissionHUD() {
       const p = PLANETS_DATA[currentPlanetIndex];
+      const counterEl = document.getElementById('hud-sector-counter');
+      const statusEl = document.getElementById('hud-flight-status');
       if (isOverviewMode) {
-        document.getElementById('hud-sector-counter').textContent = `Top-Down Map • ${visitedPlanets.size}/${PLANETS_DATA.length} Explored`;
-        document.getElementById('hud-flight-status').textContent = 'Top-Down Star Map • All 4 Worlds Visible';
+        if (counterEl) counterEl.textContent = `Star Map • ${visitedPlanets.size}/${PLANETS_DATA.length} Explored`;
+        if (statusEl) statusEl.textContent = 'Top-Down Star Map • All 4 Worlds Visible';
       } else {
-        document.getElementById('hud-sector-counter').textContent = `Planet ${currentPlanetIndex + 1} of ${PLANETS_DATA.length}`;
-        document.getElementById('hud-flight-status').textContent = `Orbiting Planet 0${currentPlanetIndex + 1}: ${p.title}`;
+        if (counterEl) counterEl.textContent = `Planet ${currentPlanetIndex + 1} of ${PLANETS_DATA.length}`;
+        if (statusEl) statusEl.textContent = `Orbiting Planet 0${currentPlanetIndex + 1}: ${p.title}`;
       }
       document.getElementById('flight-indicator-dot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
 
@@ -2232,17 +2434,17 @@
         const pill = document.getElementById(`quick-pill-${idx}`);
         if (!pill) return;
         if (!isOverviewMode && idx === currentPlanetIndex) {
-          pill.className = 'w-6 h-6 rounded-full text-[11px] font-display font-bold transition cursor-pointer flex items-center justify-center bg-sky-500 text-slate-950 shadow';
+          pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-sky-500 text-slate-950 shadow shrink-0';
         } else if (visitedPlanets.has(idx)) {
-          pill.className = 'w-6 h-6 rounded-full text-[11px] font-display font-bold transition cursor-pointer flex items-center justify-center bg-emerald-500/25 text-emerald-300 border border-emerald-400/40';
+          pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 shrink-0';
         } else {
-          pill.className = 'w-6 h-6 rounded-full text-[11px] font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-400 hover:text-white';
+          pill.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-full text-xs font-display font-bold transition cursor-pointer flex items-center justify-center bg-slate-800 text-slate-400 hover:text-white shrink-0';
         }
       });
     }
 
     // =========================================================================
-    // 8. SMOOTH 60FPS ANIMATION LOOP & SPLIT-SCREEN CAMERA FRAMING
+    // 8. SMOOTH 60FPS ANIMATION LOOP & RESPONSIVE CAMERA FRAMING
     // =========================================================================
     function setupPointerControls(domElement) {
       let downPos = { x: 0, y: 0 };
@@ -2326,9 +2528,7 @@
         centralBeacon.rotation.y += 0.5 * dt;
       }
 
-      // Animate Planets & Their Custom 3D Sculptures
       planetMeshes.forEach((pm, i) => {
-        // Rotate planet gently (keep giraffe/clapperboard oriented nicely toward camera)
         if (pm.data.id !== 'zoo' && pm.data.id !== 'streaming') {
           pm.mesh.rotation.y += (0.16 + i * 0.02) * dt;
         } else {
@@ -2352,7 +2552,6 @@
         });
       });
 
-      // Smooth Spaceship Flight & Orbital Hover
       if (isFlying && flightCurve) {
         flightElapsed += dt;
         const rawT = Math.min(1, flightElapsed / flightDuration);
@@ -2397,7 +2596,6 @@
         thrusterFlame.scale.set(1, 1, pulse);
       }
 
-      // Top-Down Solar System Map vs. Split-Screen Planet Inspection Camera
       const targetCamPos = new THREE.Vector3();
       const targetLook = new THREE.Vector3();
 
@@ -2410,8 +2608,8 @@
         targetLook.set(0, 0, 0);
       } else if (isOverviewMode) {
         const isDesktop = window.innerWidth >= 768;
-        const mapHeight = isDesktop ? 33 : 42;
-        const mapBack = isDesktop ? 23 : 29;
+        const mapHeight = isDesktop ? 33 : 46;
+        const mapBack = isDesktop ? 23 : 32;
         targetLook.set(0, 0, 1);
         targetCamPos.set(
           Math.sin(userOrbitTheta) * 18,
@@ -2422,10 +2620,10 @@
         const activePlanet = PLANETS_DATA[currentPlanetIndex];
         const isDesktop = window.innerWidth >= 768;
         const rightOffset = isDesktop ? 4.2 : 0;
-        const camDistance = isDesktop ? 13.5 : 17.5;
+        const camDistance = isDesktop ? 13.5 : 16.5;
 
         const focusPoint = activePlanet.position.clone().lerp(spaceshipGroup.position, 0.2);
-        targetLook.set(focusPoint.x + rightOffset, focusPoint.y - (isDesktop ? 0 : 1.6), focusPoint.z);
+        targetLook.set(focusPoint.x + rightOffset, focusPoint.y - (isDesktop ? 0 : 2.8), focusPoint.z);
 
         const swayTheta = userOrbitTheta + Math.sin(elapsed * 0.45) * 0.035;
         targetCamPos.set(
@@ -2452,7 +2650,7 @@
     }
 
     // =========================================================================
-    // 9. CLIPBOARD, FORM & TOAST HELPERS
+    // 9. CLIPBOARD & TOAST HELPERS
     // =========================================================================
     function copyContact(elementId) {
       const text = document.getElementById(elementId).textContent;
@@ -2463,13 +2661,6 @@
       document.execCommand('copy');
       document.body.removeChild(tempInput);
       showToast(`Copied: ${text}`);
-    }
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      e.target.reset();
-      playTone(784, 0.3, 'sine', 0.08);
-      showToast('Message sent! Thank you for reaching out.');
     }
 
     let toastTimer = null;
